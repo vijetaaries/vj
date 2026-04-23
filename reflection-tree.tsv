@@ -1,0 +1,50 @@
+id	parentId	type	text	options	target	signal
+START	null	start	Good evening. Let's reflect on your day.		
+A1_OPEN	
+
+A1_OPEN	START	question	How would you describe your day?	Productive|Mixed|Tough|Frustrating		
+A1_D1	
+A1_D1	A1_OPEN	decision		answer=Productive|Mixed:A1_Q_HIGH;answer=Tough|Frustrating:
+A1_Q_LOW		
+
+A1_Q_HIGH	A1_D1	question	When things went well today, what made it happen?	
+I prepared well|The team supported me|I got lucky|I adapted quickly		
+A1_Q2_HIGH	axis1:internal
+A1_Q_LOW	A1_D1	question	When things didn’t go as planned, what was your first reaction?	I tried to solve it|I waited for someone else|I felt frustrated|I adjusted and moved forward		A1_Q2_LOW	axis1:external
+
+A1_Q2_HIGH	A1_Q_HIGH	question	When you faced a challenge, how did you respond?	I focused on solutions|I relied on others|I blamed circumstances|I adapted quickly		A1_R_INT	axis1:internal
+A1_Q2_LOW	A1_Q_LOW	question	What best describes how you felt during the challenge?	I had no control|I tried but struggled|I gave up|I asked for help		A1_R_EXT	axis1:external
+
+A1_R_INT	A1_Q2_HIGH	reflection	You recognized your role in shaping outcomes today. That shows a strong sense of ownership.		B1	axis1:internal
+A1_R_EXT	A1_Q2_LOW	reflection	It may have felt like things were outside your control, but even small choices matter. Noticing them is the first step.		B1B	axis1:external
+
+B1	A1_R_INT	bridge	Now let’s shift from how you handled things to what you contributed today.		A2_OPEN	
+B1B	A1_R_EXT	bridge	Now let’s shift from how you handled things to what you contributed today.		A2_OPEN	
+
+A2_OPEN	B1	question	Think about your day — what stands out most?	I helped someone|I went beyond my role|I just did my tasks|I deserved more recognition		A2_D1	
+A2_D1	A2_OPEN	decision		answer=I helped someone|I went beyond my role:A2_Q_HIGH;answer=I just did my tasks|I deserved more recognition:A2_Q_LOW		
+
+A2_Q_HIGH	A2_D1	question	Why did you choose to contribute?	It felt right|To support the team|To learn and grow|I saw a need		A2_Q2_HIGH	axis2:contribution
+A2_Q_LOW	A2_D1	question	What best describes your mindset?	I expected appreciation|It wasn’t my responsibility|I was too busy|Others should do more		A2_Q2_LOW	axis2:entitlement
+
+A2_Q2_HIGH	A2_Q_HIGH	question	When your team needed help, what did you do?	I supported them|I guided them|I stayed focused on my work|I waited		A2_R_CONTRIB	axis2:contribution
+A2_Q2_LOW	A2_Q_LOW	question	When others didn’t perform well, how did you react?	I complained|I ignored it|I stepped in to help|I felt frustrated		A2_R_ENT	axis2:entitlement
+
+A2_R_CONTRIB	A2_Q2_HIGH	reflection	You showed a contribution mindset today. This builds trust and creates real impact over time.		B2	axis2:contribution
+A2_R_ENT	A2_Q2_LOW	reflection	Focusing on what you expect can increase frustration. Shifting toward contribution often creates more control and clarity.		B2B	axis2:entitlement
+
+B2	A2_R_CONTRIB	bridge	Now let’s expand your perspective beyond yourself.		A3_OPEN	
+B2B	A2_R_ENT	bridge	Now let’s expand your perspective beyond yourself.		A3_OPEN	
+
+A3_OPEN	B2	question	When you think about today’s biggest challenge, who comes to mind?	Just me|My team|A colleague|The customer		A3_D1	
+A3_D1	A3_OPEN	decision		answer=My team|A colleague|The customer:A3_Q_HIGH;answer=Just me:A3_Q_LOW		
+
+A3_Q_HIGH	A3_D1	question	Why were others on your mind?	It impacted them|I felt responsible|I care about them|It’s my habit		A3_Q2_HIGH	axis3:altro
+A3_Q_LOW	A3_D1	question	Why were you focused only on yourself?	I felt pressure|I had no time|It’s my habit|Others didn’t matter		A3_Q2_LOW	axis3:self
+
+A3_Q2_HIGH	A3_Q_HIGH	question	Who was affected by your work today?	My team|The company|The customer|Everyone involved		SUMMARY	axis3:altro
+A3_Q2_LOW	A3_Q_LOW	question	What mattered most to you today?	My work|My stress|My problems|Just myself		SUMMARY	axis3:self
+
+SUMMARY	A3_Q2_HIGH	summary	Today you reflected on your sense of control, your contribution, and your perspective. There are areas where you showed ownership and areas where you can grow further. Use this awareness to approach tomorrow more intentionally.		END	
+
+END	SUMMARY	end	See you tomorrow.			
